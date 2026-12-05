@@ -96,7 +96,7 @@ runtime for execution:
   so no host Node.js install is needed
 - **riscv64 specifics**: nodejs.org publishes no riscv64 binaries, so Node.js
   comes from the Node.js project's unofficial-builds (`unofficial-builds.
-  nodejs.org`), which publishes the same pinned version (v22.23.1) — every
+  nodejs.org`), which publishes the same pinned version (v24.23.0) — every
   architecture uses the same node/npm source and version. The pi-tui native
   clipboard prebuild is x64/arm64-only and is skipped; pi falls back to
   command-line clipboard tools. The build-time compiler needs a swap: pi
@@ -178,8 +178,8 @@ and execs `pi.wrapper`. The shim lives two levels below coding-agent so
 `/changelog` finds the shipped `CHANGELOG.md`.
 The gondolin pin lives in
 `snap/local/gondolin-extension/package.json` + `package-lock.json`
-(Renovate's npm manager; regenerate the lockfile with npm 10, the
-version bundled with Node 22). Keep it at a release supporting
+(Renovate's npm manager; regenerate the lockfile with npm 11, the
+version bundled with Node 24). Keep it at a release supporting
 Node >= 22.19 (0.13.0 or later) and check the build log for the warning
 when pi's own pin diverges.
 

@@ -108,7 +108,7 @@ execute: |
 
     # Verify the runtime layout: the snap bundles its own node executable
     # and runs packages/coding-agent/dist/cli.js; no bin/pi launcher exists.
-    /snap/pi-coding-agent/current/node/bin/node --version 2>&1 | MATCH "v22"
+    /snap/pi-coding-agent/current/node/bin/node --version 2>&1 | MATCH "v24"
     test -e /snap/pi-coding-agent/current/lib/pi/packages/coding-agent/dist/cli.js
     test ! -e /snap/pi-coding-agent/current/bin/pi
 

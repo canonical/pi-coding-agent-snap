@@ -105,7 +105,7 @@ parts:
       - curl
       - xz-utils
     override-build: |
-      NODE_VERSION="v22.23.1"
+      NODE_VERSION="v24.23.0"
       NODE_BASE="https://nodejs.org/dist"
       case "$CRAFT_ARCH_BUILD_FOR" in
         amd64)
