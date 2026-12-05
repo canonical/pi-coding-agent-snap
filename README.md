@@ -48,7 +48,7 @@ it does not depend on a Node.js install on the host. Inside the LXD build
 container:
 
 1. **Clone** upstream pi at a pinned Git tag (e.g., `v1.2.0`)
-2. **Install Node.js 22.x** — prebuilt binary from nodejs.org (pi requires
+2. **Install Node.js 24.x** — prebuilt binary from nodejs.org (pi requires
    ≥22.19); the same binary is later staged into the snap as the runtime
    `node` executable
 3. **Fetch provider model data** — `packages/ai/src/providers/data` is not
@@ -96,7 +96,7 @@ container:
 
 | Part | Plugin | What it does |
 |---|---|---|
-| `nodejs` | `nil` | Download and extract Node.js 22.x prebuilt binary; stage it as the snap's runtime `node` executable |
+| `nodejs` | `nil` | Download and extract Node.js 24.x prebuilt binary; stage it as the snap's runtime `node` executable |
 | `pi-build` | `nil` | Clone pi source, fetch pi-ai model data, `npm ci`, `npm run build:offline`, `npm prune --omit=dev`, assemble `lib/pi` payload |
 | `pi-acp` | `nil` | Clone pi-acp source, `npm ci`, `npm run build`, `npm prune --omit=dev`, organize the package into the `pi-acp` component |
 | `gondolin-extension` | `nil` | Assemble the optional `gondolin` component payload: pi's staged extension `index.ts` + pinned gondolin dependency set |
