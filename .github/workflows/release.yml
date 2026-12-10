@@ -116,8 +116,9 @@ jobs:
               return;
             }
 
-            if (releaseTag !== packagedTag) {
-              core.setFailed(`Release tag ${releaseTag} must exactly match packaged pi source-tag ${packagedTag} from snap/snapcraft.yaml.`);
+            const releaseBase = releaseTag.replace(/[-+].*$/, "");
+            if (releaseBase !== packagedTag) {
+              core.setFailed(`Release tag ${releaseTag} must match packaged pi source-tag ${packagedTag} from snap/snapcraft.yaml, optionally suffixed with - or +.`);
               return;
             }
 
