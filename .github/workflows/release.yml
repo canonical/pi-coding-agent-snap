@@ -200,9 +200,11 @@ jobs:
               const sb = suffix(b.name);
               if (sa === "") return sb === "" ? a.name.localeCompare(b.name) : -1;
               if (sb === "") return 1;
-              const na = Number(sa.match(/(\d+)$/)?.[1]);
-              const nb = Number(sb.match(/(\d+)$/)?.[1]);
-              if (na !== nb) return na - nb;
+              const na = sa.match(/(\d+)$/)?.[1];
+              const nb = sb.match(/(\d+)$/)?.[1];
+              // Compare numeric tails only when both suffixes carry one; otherwise
+              // fall back to lexical ordering so sort stays deterministic.
+              if (na && nb) return Number(na) - Number(nb);
               return sa.localeCompare(sb);
             }
 
