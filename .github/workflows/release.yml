@@ -116,8 +116,9 @@ jobs:
               return;
             }
 
-            if (releaseTag !== packagedTag) {
-              core.setFailed(`Release tag ${releaseTag} must exactly match packaged pi source-tag ${packagedTag} from snap/snapcraft.yaml.`);
+            const releaseBase = releaseTag.replace(/[-+].*$/, "");
+            if (releaseBase !== packagedTag) {
+              core.setFailed(`Release tag ${releaseTag} must match packaged pi source-tag ${packagedTag} from snap/snapcraft.yaml, optionally suffixed with - or +.`);
               return;
             }
 
@@ -190,6 +191,24 @@ jobs:
               return a.patch - b.patch;
             }
 
+            function compareTags(a, b) {
+              const c = compareSemver(a.parsed, b.parsed);
+              if (c !== 0) return c;
+              // Same version: base tag first, then suffixed tweaks by trailing number.
+              const suffix = (name) => name.replace(/^v?\d+\.\d+\.\d+/, "");
+              const sa = suffix(a.name);
+              const sb = suffix(b.name);
+              if (sa === "") return sb === "" ? a.name.localeCompare(b.name) : -1;
+              if (sb === "") return 1;
+              const na = sa.match(/(\d+)$/)?.[1];
+              const nb = sb.match(/(\d+)$/)?.[1];
+              // Compare numeric tails only when both suffixes carry one, then
+              // break ties (equal tails, or any no-tail suffix) lexically so
+              // sort stays deterministic instead of falling back to API order.
+              if (na && nb && Number(na) !== Number(nb)) return Number(na) - Number(nb);
+              return sa.localeCompare(sb);
+            }
+
             function extractNotes(prBody) {
               if (!prBody) return null;
 
@@ -224,15 +243,18 @@ jobs:
             const semverTags = tags
               .map((t) => ({ name: t.name, parsed: parseSemver(t.name) }))
               .filter((t) => t.parsed !== null)
-              .sort((a, b) => compareSemver(a.parsed, b.parsed));
+              .sort(compareTags);
 
             const currentParsed = parseSemver(currentTag);
-            const previous = currentParsed
-              ? semverTags
+            const currentIdx = currentParsed ? semverTags.findIndex((t) => t.name === currentTag) : -1;
+            // Direct predecessor in tag order: the base tag for a suffixed tweak
+            // (v1.8.0 for v1.8.0+snap1) or the previous +snapN for later tweaks.
+            const previous = currentIdx > 0
+              ? semverTags[currentIdx - 1]
+              : semverTags
                 .filter((t) => t.name !== currentTag)
-                .filter((t) => compareSemver(t.parsed, currentParsed) < 0)
-                .at(-1)
-              : semverTags.filter((t) => t.name !== currentTag).at(-1);
+                .filter((t) => !currentParsed || compareSemver(t.parsed, currentParsed) < 0)
+                .at(-1);
             const previousTag = previous ? previous.name : null;
 
             core.info(previousTag
