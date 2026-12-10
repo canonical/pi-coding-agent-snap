@@ -24,11 +24,14 @@ details: |
     --no-tools keeps it at one request by making a tool-call round trip
     impossible.
 
-    Mannequin serves responses FIFO per method+path+query and never
-    matches on request bodies, so replay only requires the same request
-    sequence. Body differences — pi embeds the working directory and the
-    versioned snap path in its system prompt — are logged as a warning and
-    the recorded response is still served.
+    Mannequin 0.2.0+ matches requests to exchanges by method, path,
+    query and canonical JSON body; any difference is a hard miss (400).
+    pi embeds the working directory and the versioned snap path in its
+    system prompt, so the recorded body can never match a later run. The
+    content of every message is therefore ignored when matching
+    (-ignore-field messages.content); roles, model and the rest of the
+    request body must still match. -match sequence would not help: it
+    misses on body differences too in 0.2.x.
 
     The mannequin snap is strictly confined: it reads the recordings
     through its auto-connected home interface, whose rules use AppArmor
@@ -62,7 +65,8 @@ execute: |
     systemd-run --unit=mannequin-replay-joke --description="mannequin replay (joke)" \
         --collect \
         snap run mannequin replay -session "$SESSION" -port "$PORT" \
-            -recordings-dir "$RECORDINGS_DIR"
+            -recordings-dir "$RECORDINGS_DIR" \
+            -ignore-field messages.content
 
     READY=0
     for _ in $(seq 1 50); do
