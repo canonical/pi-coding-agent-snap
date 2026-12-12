@@ -154,7 +154,7 @@ parts:
     plugin: nil
     source: https://github.com/earendil-works/pi
     source-type: git
-    source-tag: v1.9.1
+    source-tag: v1.10.0
     build-environment:
       - PATH: "/usr/local/bin:${PATH}"
     override-build: |
