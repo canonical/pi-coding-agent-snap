@@ -10,7 +10,7 @@
     ]
   },
   "dependencies": {
-    "@earendil-works/gondolin": "0.14.0"
+    "@earendil-works/gondolin": "0.15.0"
   },
   "engines": {
     "node": ">=22.19.0"
